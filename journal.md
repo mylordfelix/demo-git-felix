@@ -136,3 +136,53 @@ La commande qui termine la fusion : git commit (ou git merge --continue, qui fai
 
 Le commit de fusion 2a084df a deux parents : 2fde2a3 (main) et ac01882 (feature-c). On voit aussi l'avance rapide en bas, où l'historique reste en ligne droite.
 
+# TP 05
+
+## Étape 3
+- Prédiction : je lirai [origin/main] entre crochets. Ça désigne la branche main du dépôt GitHub (origin), que mon main local suit depuis le push -u.
+
+PS C:\Users\babou\Documents\demo-git-felix> git remote -v
+origin  https://github.com/mylordfelix/demo-git-felix.git (fetch)
+origin  https://github.com/mylordfelix/demo-git-felix.git (push)
+
+PS C:\Users\babou\Documents\demo-git-felix> git branch -vv
+  feature-a 83b0c06 Ajoute une ligne sur feature-a
+  feature-b e7c7d6f Un commit sur feature-b
+  feature-c ac01882 Modifie la ligne 1 sur feature-c
+* main      603d203 [origin/main] Ajoute le journal du TP
+
+## Étape 7
+- Prédiction (14h02) : je pense que ce sera une avance rapide. Depuis mon dernier push, je n'ai rien commité en local, et seul GitHub a avancé. Git va donc juste déplacer main sur le nouveau commit. (14h03)
+PS C:\Users\babou\Documents\demo-git-felix> git pull
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 1.01 KiB | 114.00 KiB/s, done.
+From https://github.com/mylordfelix/demo-git-felix
+   7051b31..4133a94  main       -> origin/main
+Updating 7051b31..4133a94
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+- Résultat : Fast-forward, prédiction confirmée.
+
+Sortie de git pull :
+From https://github.com/mylordfelix/demo-git-felix
+   7051b31..4133a94  main       -> origin/main
+Updating 7051b31..4133a94
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+- Résultat : Fast-forward, prédiction confirmée.
+
+## Étape 8
+- Prédiction : après git fetch, le nouveau commit sera sur origin/main mais pas encore sur main. Fetch télécharge les commits sans les fusionner dans ma branche.
+
+git log --oneline --all --graph (haut du graphe) :
+* 2461e8e (origin/main, origin/HEAD) Update README.md
+* 4133a94 (HEAD -> main) Update README.md
+* 7051b31 Ajoute le README
+
+- Prédiction confirmée : le commit est arrivé sur origin/main, mais main n'a pas bougé. Il faut un pull (ou un merge) pour l'intégrer.
